@@ -1,0 +1,40 @@
+# formato: inicio-fim | texto (linhas separadas por " / ") | nota de revisão (opcional)
+# inicio/fim = índice de palavra da transcrição ou t<segundos>. "cc" no começo = só na versão CC.
+# [Nome] no começo do texto = identificação de falante, só na versão CC.
+cc t0.5-t6.5 | [música] |
+0-9 | [Ângela] A comunidade se chama / Comunidade Quilombola Mutuca de Cima. | tirei "ela" ("a comunidade, ela se chama")
+10-17 | Nós estamos localizados / às margens do Rio Salinas, |
+18-24 | que é um rio afluente / do Jequitinhonha. |
+25-38 | Muitas vezes, a gente tem dificuldade / de compreender essa linguagem | "isso, que é uma linguagem" -> "essa linguagem" (fala rápida)
+39-46 | ainda muito difícil da gente entender, / muito academicista, |
+47-55 | e o povo da comunidade / não consegue compreender. | tirei "que"
+56-66 | Então a mineradora usa muito disso: / chega numa linguagem muito técnica, |
+67-82 | e o povo não entende e acha que aquilo / é algo muito bom para a comunidade. |
+83-91 | E quando a gente vê, / tudo aquilo são falácias |
+92-95 | para, de fato, | 
+96-102 | acabar cooptando o povo da comunidade. | confirmado na escuta — transcrição dizia "cortando ali"; 2ª leitura deu "cooptando" (faz sentido)
+103-116 | [Raquel] É muito importante estar atento. / Por isso viemos conversar, | condensado: "Então é muito importante... por isso que a gente veio hoje conversar" (fala rápida)
+117-127 | ouvir vocês sobre como está / essa movimentação aqui, | tirei "um pouco"
+128-141 | porque, quando vemos, / a coisa já tá muito avançada. | original: "que era só aí a gente vê que a coisa tá muito avançada, né?" — reconstruí o sentido
+142-151 | Mas o início de tudo / é essa movimentação de levantamento, |
+152-158 | de sondagem, de pesquisa mineral / no território. |
+159-164 | Tudo começa com essa fase, entendeu? |
+165-167 | [Moradora] Começa bonzinho, né? |
+168-174 | "Não, a gente tá só fazendo levantamento, | aspas: imitam a fala da mineradora (moradora em off)
+175-182 | - "É só pesquisa." / - "Não vai ter nada, não." | diálogo: a segunda frase é de outra moradora
+183-197 | Mas esse dinheiro aí nós não precisa, / nós não precisa dele. | tirei uma repetição de "nós não precisa dele"
+198-209 | Nós vai precisar da nossa vida, / das terrinhas pra nós plantar, colher. | tirei "nossas" ("das nossas terrinhas")
+211-219 | - Nossa terrinha é boa. / - Produzir e nos alimentar, né? | diálogo: moradora da direita fala por cima da da esquerda
+220-227 | É, nós foi criado nela. / O que nós planta, | confirmado na escuta — 1ª leitura "nós criado nela", 2ª "nós, um criado nela"
+228-232 | Deus manda a chuva, nós colhe. | 1ª leitura "Deus mandar, chova"; 2ª "Deus manda a chuva" (mais coerente)
+233-240 | Nosso feijãozinho, nosso milhinho, / pra nós ir comendo. | confirmado na escuta — 1ª leitura "peãozinho, mizinho"; 2ª "feiãozinho, milhozinho". "milhinho" x "milhozinho"
+241-250 | Nós não precisamos desse dinheiro, / desse dinheirado pra nós morrermos. |
+251-264 | Nós não precisamos de dinheiro pra morte, / nós precisamos de dinheiro pra viver. |
+278-281 | Então é isso aí. |
+282-286 | [Raquel] Meu nome é Raquel Oliveira. |
+287-295 | Sou professora do Departamento / de Sociologia da UFMG, |
+296-300 | sou coordenadora do GESTA UFMG, |
+301-309 | o Grupo de Estudos / em Temáticas Ambientais. |
+310-325 | Pesquisando a questão da mineração, / vi que o Vale do Jequitinhonha | tirei "E", "então", "é que eu"
+326-334 | estava na mira dos grandes projetos / de novo. |
+335-343 | Não mais eucalipto nem barragem, / como a Ângela falou, | reordenei: "Agora não mais, como Ângela falou, eucalipto nem barragem"

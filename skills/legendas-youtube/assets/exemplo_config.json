@@ -1,0 +1,13 @@
+{
+  "nome_base": "ekobe",
+  "fps": 24,
+  "max_linha": 42,
+  "cps": {"pt": 17, "en": 20, "es": 17},
+  "codigos": {"pt": "pt-BR", "en": "en-US", "es": "es-419"},
+  "cc": "pt",
+  "libras_padrao": "dir",
+  "libras": [[0, 63.5, null], [341.875, 423.5, "esq"], [423.5, 520.0, null], [620.04, 662.0, "esq"], [662.0, 680.8, null], [837.54, 855.58, null], [855.58, 963.04, "esq"], [983.2, 2000, null]],
+  "gcs": [[202.4, 212.25], [290.5, 300.25], [705.9, 715.75]],
+  "sons": {"EXPLOSAO": [668.5, 674.0]},
+  "estilo": {"cor": "#FFFFFF", "opacidade_tarja": 150}
+}
