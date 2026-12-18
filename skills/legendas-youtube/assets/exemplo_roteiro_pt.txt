@@ -1,0 +1,41 @@
+# formato: inicio-fim | texto (linhas separadas por " / ") | nota de revisão (opcional)
+# inicio/fim = índice de palavra da transcrição ou t<segundos>. "cc" no começo = só na versão CC.
+# [Nome] no começo do texto = identificação de falante, só na versão CC.
+# Exemplo fictício: documentário sobre uma comunidade rural e um projeto de barragem.
+cc t0.5-t6.5 | [música] |
+0-9 | [Dona Lúcia] A comunidade se chama / Comunidade do Lajeado. | tirei "ela" ("a comunidade, ela se chama")
+10-17 | Nós estamos localizados / às margens do Rio Claro, |
+18-24 | que é um rio afluente / do Rio das Pedras. |
+25-38 | Muitas vezes, a gente tem dificuldade / de compreender essa linguagem | "isso, que é uma linguagem" -> "essa linguagem" (fala rápida)
+39-46 | ainda muito difícil da gente entender, / muito técnica, |
+47-55 | e o povo da comunidade / não consegue compreender. | tirei "que"
+56-66 | Então a empresa usa muito disso: / chega com uma linguagem difícil, |
+67-82 | e o povo não entende e acha que aquilo / é algo muito bom para a comunidade. |
+83-91 | E quando a gente vê, / tudo aquilo era promessa |
+92-95 | para, de fato, |
+96-102 | convencer o povo da comunidade. | confirmado na escuta — a transcrição dizia "vencer o povo"; a 2ª leitura deu "convencer" (faz sentido)
+103-116 | [Marta] É muito importante estar atento. / Por isso viemos conversar, | condensado: "Então é muito importante... por isso que a gente veio hoje conversar" (fala rápida)
+117-127 | ouvir vocês sobre como está / essa movimentação aqui, | tirei "um pouco"
+128-141 | porque, quando vemos, / a obra já tá muito avançada. | original: "que era só aí a gente vê que a obra tá muito avançada, né?" — reconstruí o sentido
+142-151 | Mas o início de tudo / é essa fase de estudo, |
+152-158 | de medição, de levantamento / no território. |
+159-164 | Tudo começa com essa fase, entendeu? |
+165-167 | [Moradora] Começa bonzinho, né? |
+168-174 | "Não, a gente tá só fazendo estudo, | aspas: imitam a fala da empresa (moradora em off)
+175-182 | - "É só medição." / - "Não vai ter nada, não." | diálogo: a segunda frase é de outra moradora
+183-197 | Mas essa indenização aí nós não quer, / nós não quer ela. | tirei uma repetição de "nós não quer ela"
+198-209 | Nós vai precisar é do rio, / das vazantes pra nós plantar, colher. | tirei "nossas" ("das nossas vazantes")
+211-219 | - O rio é bom. / - Pescar e nos alimentar, né? | diálogo: a moradora da direita fala por cima da da esquerda
+220-227 | É, nós cresceu nele. / O que nós planta, | concordância preservada como foi dita
+228-232 | O rio baixa, nós colhe. | 1ª leitura "o rio baixo, nós colhe"; 2ª "o rio baixa" (mais coerente)
+233-240 | Nosso feijãozinho, nosso milhinho, / pra nós ir comendo. | confirmado na escuta — a 1ª leitura deu "peãozinho, mizinho"
+241-250 | Nós não queremos esse dinheiro / pra perder o nosso lugar. |
+251-264 | Dinheiro acaba, / o rio não acaba. |
+278-281 | Então é isso aí. |
+282-286 | [Marta] Meu nome é Marta Ribeiro. |
+287-295 | Sou professora do Departamento / de Geografia da universidade, |
+296-300 | coordeno um grupo de pesquisa |
+301-309 | sobre conflitos / pela água. |
+310-325 | Pesquisando a questão das barragens, / vi que o Vale do Rio Claro | tirei "E", "então", "é que eu"
+326-334 | estava na mira dos grandes projetos / de novo. |
+335-343 | Não mais eucalipto nem estrada, / como a Dona Lúcia falou, | reordenei: "Agora não mais, como a Dona Lúcia falou, eucalipto nem estrada"

@@ -7,6 +7,7 @@ Coleção de **Agent Skills** (compatíveis com Google Antigravity e outros agen
 | Skill | Descrição | Pasta |
 | :--- | :--- | :--- |
 | **`loggagem-backup-limpeza`** | Guia passo a passo, didático e interativo para loggagem audiovisual, backup seguro com verificação SHA-256 e limpeza/desduplicação sem risco de perda de dados (Windows, macOS e Linux). | [`skills/loggagem-backup-limpeza/SKILL.md`](./skills/loggagem-backup-limpeza/SKILL.md) |
+| **`legendas-youtube`** | Legendas profissionais a partir do vídeo, para YouTube e cinema (festival, DCP), de documentário ou ficção: transcrição revisada, sincronia auditada na onda de áudio, regras de legibilidade, versão para surdos (CC/LSE), traduções, SRT/SRV3, XML SMPTE e Interop para DCP a 24 fps, lista de revisão e relatório em PDF. Requer Python 3, ffmpeg e uma chave da AssemblyAI (`ASSEMBLYAI_API_KEY`). | [`skills/legendas-youtube/SKILL.md`](./skills/legendas-youtube/SKILL.md) |
 
 ---
 
