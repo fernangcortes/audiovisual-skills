@@ -9,12 +9,12 @@ LIM = {"pt": 17, "en": 20, "es": 17}
 DUR = 1012.1
 cuts = [float(x) for x in open(os.path.join(DIR, "cortes.txt")) if x.strip()]
 en = array.array("f"); en.frombytes(open(os.path.join(DIR, "energia.bin"), "rb").read())
-srv3 = open(os.path.join(DIR, "saida", "ekobe_pt-BR.srv3"), encoding="utf-8").read()
+srv3 = open(os.path.join(DIR, "saida", "exemplo_pt-BR.srv3"), encoding="utf-8").read()
 wp_por_inicio = {int(t) / 1000: int(w) for t, w in re.findall(r'<p t="(\d+)" d="\d+" wp="(\d+)"', srv3)}
 
 INK, INK2, MUTED, GRID, SURF = "#1f2420", "#4a524c", "#7b837d", "#e3e1da", "#ffffff"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#6250d6"]
-FALANTES = ["Ângela Maria", "Raquel Oliveira", "Moradoras", "Kaique M. Cardoso", "Chico", "Equipe em campo / rádio"]
+FALANTES = ["Dona Lúcia", "Marta Ribeiro", "Moradoras", "Diego Prado", "Seu Toninho", "Equipe em campo / rádio"]
 TRECHOS = [(60, 115.4, 0), (115.4, 136.8, 1), (136.8, 184.5, 2), (184.5, 254.5, 1), (254.5, 262.5, 2),
            (262.5, 320, 0), (340, 420, 1), (430, 505, 5), (515, 619.9, 3), (619.9, 646.8, 1), (646.8, 668, 5),
            (680, 840, 4), (840, 895, 0), (895, 930, 1), (930, 962, 3), (962, 1000, 4)]
@@ -149,20 +149,13 @@ fal_cont = [sum(1 for *_, i in fal_itens if i == k) for k in range(6)]
 
 # notas de ajuste, em linguagem final
 TROCAS = [
-    (r".*cooptando.*", "termo confirmado na escuta: “cooptando”"),
-    (r".*nós criado nela.*", "fala preservada como dita (variante oral)"),
-    (r".*Deus mandar.*", "fala preservada como dita"),
+    (r".*convencer.*", "termo confirmado na escuta: “convencer”"),
+    (r".*concordância preservada.*", "fala preservada como dita (variante oral)"),
+    (r".*o rio baixo.*", "fala preservada como dita"),
     (r".*peãozinho.*", "fala preservada como dita (“feijãozinho”, “milhinho”)"),
-    (r".*CBL.*", "CBL: Companhia Brasileira de Lítio"),
-    (r".*salinidade.*", "termos de medição confirmados na escuta"),
-    (r".*Raíssa.*", "nome confirmado na escuta"),
-    (r".*Taquara.*", "comunidade Taquaral (Taquaral Seco, Itinga)"),
-    (r".*poeira em excesso.*|.*quitar a tempeira.*", "omitido “que ficou” (frase interrompida)"),
-    (r".*desfossilização.*", "termo confirmado na escuta"),
-    (r".*pouquinho.*", "fala: “Espera um pouquinho até estabilizar aí”"),
-    (r".*D'Ânta.*", "grafia: Poço Dantas"),
-    (r".*COPAN.*", "grafia: COPAM (Conselho Estadual de Política Ambiental de MG)"),
-    (r".*pista de rejeito.*", "“pilha de rejeito”, termo usado no filme"),
+    (r".*Poço Funo.*", "grafia: Poço Fundo"),
+    (r".*CEMA.*", "sigla: CEMA (Conselho Estadual de Meio Ambiente)"),
+    (r".*cota de enchente.*", "“cota de inundação”, termo usado no filme"),
 ]
 
 
@@ -222,19 +215,19 @@ figcaption {{ font-size: 8pt; color: {INK2}; margin-top: 3px; }}
 .tag {{ display: inline-block; background: #eef3fb; color: #1c5cab; border-radius: 4px; padding: 0 5px; font-size: 8pt; font-weight: 600; }}
 """
 
-arq = [("ekobe_pt-BR.srv3", "Português (Brasil)", "Faixa principal, com estilo e posição ajustados"),
-       ("ekobe_pt-BR_CC.srt", "Português (Portugal) ou Português", "Closed caption (CC): falantes e sons identificados"),
-       ("ekobe_en-US.srv3", "Inglês (Estados Unidos)", "Tradução com estilo e posição ajustados"),
-       ("ekobe_es-419.srv3", "Espanhol (América Latina)", "Tradução com estilo e posição ajustados"),
-       ("ekobe_*.srt (sem CC)", "Reserva", "Mesmo texto e tempo, sem estilo; usar se o SRV3 falhar")]
+arq = [("exemplo_pt-BR.srv3", "Português (Brasil)", "Faixa principal, com estilo e posição ajustados"),
+       ("exemplo_pt-BR_CC.srt", "Português (Portugal) ou Português", "Closed caption (CC): falantes e sons identificados"),
+       ("exemplo_en-US.srv3", "Inglês (Estados Unidos)", "Tradução com estilo e posição ajustados"),
+       ("exemplo_es-419.srv3", "Espanhol (América Latina)", "Tradução com estilo e posição ajustados"),
+       ("exemplo_*.srt (sem CC)", "Reserva", "Mesmo texto e tempo, sem estilo; usar se o SRV3 falhar")]
 tab_arq = "".join(f"<tr><td class='mono'>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in arq)
 
 p1 = f"""
 <section class="page">
  <div class="capa">
-  <div class="kicker">Série Ekobé · 2ª temporada · Episódio 1 · TV UFMG</div>
-  <h1>Legendas de “As terras do vale”<br>Rejeitos da mineração de lítio no Jequitinhonha</h1>
-  <p>Estreia programada para 2 de novembro de 2026 no canal da UEG TV · Vídeo de 16min52s (versão com Libras) · Documento de apresentação e pedido de revisão · versão de 29/10/2026</p>
+  <div class="kicker">Série Margens · Episódio 1 · exemplo fictício</div>
+  <h1>Legendas de “O rio que sobe”<br>Uma barragem no Vale do Rio Claro</h1>
+  <p>Estreia programada para 6 de abril no canal da série · Vídeo de 16min52s (versão com Libras) · Documento de apresentação e pedido de revisão · versão de 30/03</p>
  </div>
  <div class="tiles">
   <div class="tile"><b>{st['pt']['n']}</b><span>legendas por idioma, com o mesmo tempo nos três</span></div>
@@ -254,15 +247,15 @@ p1 = f"""
     <li><b>Leitura:</b> até 42 caracteres por linha, 2 linhas, de 0,8 s a 7 s na tela, com quebras por unidade de sentido.</li>
     <li><b>Libras e GCs:</b> a legenda desvia da janela de Libras, que muda de lado, e sobe para o topo quando há GC na tela.</li>
     <li><b>Texto:</b> fala limpa (sem hesitações e repetições), preservando o jeito de falar de cada pessoa.</li>
-    <li><b>Nomes:</b> grafias checadas (Poço Dantas, Taquaral, COPAM, CONAMA, Cinta Vermelha-Jundiba…).</li>
+    <li><b>Nomes:</b> grafias checadas (Poço Fundo, Capão Seco, CEMA, Aldeia Taboca…).</li>
     <li><b>CC:</b> nome de quem fala quando a pessoa não está em quadro, sons relevantes e diálogos com travessão.</li>
     <li><b>Traduções:</b> adaptadas a partir da versão final em pt-BR, com glossário único para termos técnicos.</li>
    </ul>
   </div>
  </div>
  <div class="alerta">
-  <h3>Pedido de revisão até a manhã de segunda-feira, 2 de novembro</h3>
-  <p>Antes da estreia, pedimos que a equipe confira as legendas e envie as correções <b>até a manhã do dia 2 de novembro</b>. Sem retorno até lá, sobem as versões deste documento.</p>
+  <h3>Pedido de revisão até a manhã de segunda-feira, 6 de abril</h3>
+  <p>Antes da estreia, pedimos que a equipe confira as legendas e envie as correções <b>até a manhã do dia 6 de abril</b>. Sem retorno até lá, sobem as versões deste documento.</p>
   <ul>
    <li><b>O que conferir:</b> nomes e grafias, sentido das falas, os ajustes de texto do Anexo e, se possível, as versões em inglês e espanhol.</li>
    <li><b>Como enviar:</b> tempo no vídeo (mm:ss), o texto atual e a correção. Exemplo: <span class="mono">12:31 · “passei pelo monitor” → “passei pelos monitores”</span>.</li>
@@ -275,7 +268,7 @@ leg_fal = "".join(f'<span><i style="background:{SERIES[i]}"></i>{n} ({fal_cont[i
 p2 = f"""
 <section class="page">
  <h2>1. O filme e quem fala nele</h2>
- <p>O episódio acompanha a disputa em torno da mineração de lítio no Vale do Jequitinhonha (MG), região que empresas passaram a chamar de “Vale do Lítio”. Falam no filme moradoras e lideranças da <b>Comunidade Quilombola Mutuca de Cima</b> (Coronel Murta) e da comunidade rural <b>Piauí Poço Dantas</b> (Itinga), além de pesquisadores da UFMG e do IFNMG. Conhecer o tema importa para a legenda: termos técnicos (pilha de rejeito, barragem, mineração a seco, deliberação normativa, montante e jusante), nomes de lugares e siglas precisam aparecer certos e com o mesmo sentido nos três idiomas.</p>
+ <p>O episódio acompanha a disputa em torno de uma barragem no Vale do Rio Claro, região que as empresas passaram a chamar de “Vale da Energia”. Falam no filme moradoras e lideranças da <b>Comunidade do Lajeado</b> e da comunidade rural <b>Poço Fundo</b>, além de pesquisadores da universidade e do Instituto Federal. Conhecer o tema importa para a legenda: termos técnicos (reservatório, cota de inundação, vazão, licença ambiental, montante e jusante), nomes de lugares e siglas precisam aparecer certos e com o mesmo sentido nos três idiomas.</p>
  <h3>Quem fala, e quando</h3>
  <div class="legend">{leg_fal}</div>
  {raias("Linha do tempo das falas por pessoa", FALANTES, fal_itens, SERIES)}
@@ -283,24 +276,24 @@ p2 = f"""
  <h3>Entrevistados e grafias adotadas</h3>
  <table>
   <tr><th>Pessoa</th><th>Identificação</th><th>Onde aparece</th></tr>
-  <tr><td>Ângela Maria</td><td>Quilombola, Comunidade Mutuca de Cima</td><td>1:05, 4:24, 14:23</td></tr>
-  <tr><td>Raquel Oliveira</td><td>Professora de Sociologia da UFMG, coordenadora do GESTA UFMG</td><td>1:55, 3:06, 5:51, 10:20, 14:56</td></tr>
+  <tr><td>Dona Lúcia</td><td>Liderança da Comunidade do Lajeado</td><td>1:05, 4:24, 14:23</td></tr>
+  <tr><td>Marta Ribeiro</td><td>Professora de Geografia da universidade, coordenadora do Grupo Águas</td><td>1:55, 3:06, 5:51, 10:20, 14:56</td></tr>
   <tr><td>Moradoras</td><td>Duas senhoras da comunidade, que falam juntas e por cima uma da outra</td><td>2:16, 4:14</td></tr>
-  <tr><td>Kaique Mesquita Cardoso</td><td>Professor e pesquisador do IFNMG, campus Araçuaí</td><td>8:41, 15:32</td></tr>
-  <tr><td>Chico (José Wellington)</td><td>Morador de Poço Dantas</td><td>11:29, 12:50, 16:03</td></tr>
-  <tr><td>Equipe em campo / rádio</td><td>Coleta de água no Rio Piauí; contagem regressiva da detonação na mina</td><td>7:18, 10:47</td></tr>
+  <tr><td>Diego Prado</td><td>Professor e pesquisador do Instituto Federal, campus Vila Nova</td><td>8:41, 15:32</td></tr>
+  <tr><td>Seu Toninho (Antônio)</td><td>Morador de Poço Fundo</td><td>11:29, 12:50, 16:03</td></tr>
+  <tr><td>Equipe em campo / rádio</td><td>Medição da vazão no Rio das Pedras; contagem regressiva da explosão na pedreira</td><td>7:18, 10:47</td></tr>
  </table>
  <h3>Glossário de nomes e siglas</h3>
  <table>
   <tr><th>Como aparece na legenda</th><th>O que é</th></tr>
-  <tr><td>Mutuca de Cima · Rio Salinas</td><td>Comunidade quilombola em Coronel Murta; rio afluente do Jequitinhonha</td></tr>
-  <tr><td>Poço Dantas · Piauí · Taquaral</td><td>Comunidades rurais vizinhas às pilhas de rejeito (Itinga e Araçuaí)</td></tr>
-  <tr><td>Rio Piauí</td><td>Rio onde foi feita a coleta de água e sedimentos; deságua no Jequitinhonha</td></tr>
-  <tr><td>GESTA UFMG</td><td>Grupo de Estudos em Temáticas Ambientais</td></tr>
-  <tr><td>COPAM · CONAMA</td><td>Conselho Estadual de Política Ambiental (MG) · Conselho Nacional do Meio Ambiente</td></tr>
-  <tr><td>Sigma · CBL</td><td>Mineradoras citadas (Sigma Lithium; Companhia Brasileira de Lítio)</td></tr>
-  <tr><td>IFNMG</td><td>Instituto Federal do Norte de Minas Gerais, campus Araçuaí</td></tr>
-  <tr><td>Cinta Vermelha-Jundiba</td><td>Aldeia indígena citada por Kaique</td></tr>
+  <tr><td>Lajeado · Rio Claro</td><td>Comunidade às margens do Rio Claro, afluente do Rio das Pedras</td></tr>
+  <tr><td>Poço Fundo · Capão Seco</td><td>Comunidades rurais na área que o reservatório vai alagar</td></tr>
+  <tr><td>Rio das Pedras</td><td>Rio onde foi medida a vazão</td></tr>
+  <tr><td>Grupo Águas</td><td>Grupo de pesquisa sobre conflitos pela água</td></tr>
+  <tr><td>CEMA</td><td>Conselho Estadual de Meio Ambiente</td></tr>
+  <tr><td>Hidro Sul · Energia Vale</td><td>Empresas citadas</td></tr>
+  <tr><td>Instituto Federal</td><td>Campus Vila Nova</td></tr>
+  <tr><td>Aldeia Taboca</td><td>Aldeia indígena citada por Diego</td></tr>
  </table>
 </section>"""
 
@@ -322,14 +315,14 @@ p3 = f"""
   <div><b>Inglês</b> <span class="small">— {st['en']['dentro']:.0f}% até 20</span>{hist([cps(b) for b in B['en']], 20, 'Inglês')}</div>
   <div><b>Espanhol</b> <span class="small">— {st['es']['dentro']:.0f}% até 17</span>{hist([cps(b) for b in B['es']], 17, 'Espanhol')}</div>
  </div>
- <p class="small">Barras em azul-claro: legendas acima do limite. São poucas, e todas em falas muito rápidas (Raquel, no ônibus; a citação do CONAMA), em que condensar mais mudaria o sentido. Ficam até 2–3 car./s acima, o que ainda dá para ler.</p>
+ <p class="small">Barras em azul-claro: legendas acima do limite. São poucas, e todas em falas muito rápidas (Marta, no ônibus; a citação da licença ambiental), em que condensar mais mudaria o sentido. Ficam até 2–3 car./s acima, o que ainda dá para ler.</p>
  <div class="cols" style="margin-top:6px">
   <div><h3>Tempo de tela das legendas (pt-BR)</h3>{hist_dur(durs)}</div>
   <div><h3>Quebra de linha por sentido</h3>
    <p>A linha é quebrada onde a frase respira, nunca separando artigo e substantivo, preposição e complemento ou nome composto. Quando possível, as duas linhas ficam com tamanhos parecidos.</p>
    <table><tr><th>Evitado</th><th>Adotado</th></tr>
    <tr><td>O primeiro ponto, área mais conservada, com<br>água destinada ao abastecimento humano.</td><td>com água destinada<br>ao abastecimento humano.</td></tr>
-   <tr><td>…de montante a jusante do rio, do<br>Rio Piauí, que deságua no Jequitinhonha.</td><td>o Rio Piauí,<br>que deságua no Jequitinhonha.</td></tr></table>
+   <tr><td>…de montante a jusante do rio, do<br>Rio Claro, que deságua no Rio das Pedras.</td><td>o Rio Claro,<br>que deságua no Rio das Pedras.</td></tr></table>
   </div>
  </div>
 </section>"""
@@ -344,14 +337,14 @@ p4 = f"""
   <li>se a fala começa ou termina perto de um corte, a legenda acompanha o corte, em vez de atravessá-lo por poucos quadros;</li>
   <li>entre duas legendas há pelo menos 2 quadros, para o olho perceber que o texto mudou.</li>
  </ul>
- <h3>Exemplo: 1:03 a 1:20, primeira fala de Ângela</h3>
+ <h3>Exemplo: 1:03 a 1:20, primeira fala de Dona Lúcia</h3>
  {onda()}
  <p class="small">Em cinza, a energia da voz; em azul, cada legenda e o tempo em que entra (min:s,centésimos); em laranja tracejado, os cortes de cena. A terceira legenda começa exatamente no corte de 1:15, colada ao início da frase.</p>
  <h3>Falas sobrepostas e diálogos</h3>
  <p>Quando duas pessoas falam na mesma legenda, cada fala começa com travessão, uma por linha. Assim fica claro que são duas vozes, mesmo para quem não ouve.</p>
  <div class="g2">
   {img("pt_157.5.jpg", "2:37 — as duas moradoras falam por cima uma da outra.")}
-  {img("pt_141.5.jpg", "2:21 — moradoras em off imitam a fala da mineradora.")}
+  {img("pt_141.5.jpg", "2:21 — moradoras em off imitam a fala da empresa.")}
  </div>
 </section>"""
 
@@ -396,35 +389,35 @@ p6 = f"""
  <h2 style="margin-top:14px">6. Versão CC (closed caption)</h2>
  <p>Pensada para pessoas surdas ou ensurdecidas que leem português. Além da fala, ela traz:</p>
  <ul>
-  <li><span class="tag">[Ângela]</span> o nome de quem fala quando a pessoa não está em quadro, por exemplo em narração sobre imagens;</li>
-  <li><span class="tag">[música]</span> <span class="tag">[explosão]</span> os sons que fazem parte da narrativa: vinheta, detonação na mina, créditos;</li>
+  <li><span class="tag">[Dona Lúcia]</span> o nome de quem fala quando a pessoa não está em quadro, por exemplo em narração sobre imagens;</li>
+  <li><span class="tag">[música]</span> <span class="tag">[explosão]</span> os sons que fazem parte da narrativa: vinheta, explosão na pedreira, créditos;</li>
   <li><span class="tag">[Voz no rádio]</span> a origem da voz, quando ela não vem de alguém em cena.</li>
  </ul>
  <div class="g2">
-  {img("cc_66.jpg", "1:06 — Ângela fala sobre imagens da comunidade.")}
-  {img("cc_670.jpg", "11:10 — detonação na mina, após a contagem pelo rádio.")}
+  {img("cc_66.jpg", "1:06 — Dona Lúcia fala sobre imagens da comunidade.")}
+  {img("cc_670.jpg", "11:10 — explosão na pedreira, após a contagem pelo rádio.")}
  </div>
 </section>"""
 
 p7 = f"""
 <section class="page">
  <h2>7. Texto: fala limpa, jeito de falar preservado</h2>
- <p>A legenda não transcreve palavra por palavra. Hesitações, repetições e muletas (“né”, “aí”, “então” de abertura) saem quando não acrescentam sentido, e frases longas são condensadas para caber no tempo de leitura. O que <b>não</b> se muda é o modo de falar: as moradoras falam “nós planta”, “nós colhe”, “nós foi criado nela”, e é assim que aparece na legenda.</p>
+ <p>A legenda não transcreve palavra por palavra. Hesitações, repetições e muletas (“né”, “aí”, “então” de abertura) saem quando não acrescentam sentido, e frases longas são condensadas para caber no tempo de leitura. O que <b>não</b> se muda é o modo de falar: as moradoras falam “nós planta”, “nós quer”, “nós cresceu nele”, e é assim que aparece na legenda.</p>
  <table>
   <tr><th>Tempo</th><th>Fala</th><th>Legenda</th></tr>
-  <tr><td class="n">2:25</td><td>Mas esse dinheiro aí nós não precisa, nós não precisa dele, nós não precisa dele.</td><td>Mas esse dinheiro aí nós não precisa, / nós não precisa dele.</td></tr>
-  <tr><td class="n">3:26</td><td>…como Ângela falou, eucalipto nem barragem, mas a questão da mineração, a mineração do lítio.</td><td>Não mais eucalipto nem barragem, / como a Ângela falou, / mas a mineração do lítio.</td></tr>
-  <tr><td class="n">11:53</td><td>Ela pega daqui, ela deve dar o quê? Dá quase uns 2 km circulando a comunidade só de pedra.</td><td>Ela pega daqui e dá quase 2 km / circulando a comunidade, só de pedra.</td></tr>
-  <tr><td class="n">15:19</td><td>…não existe salvação tecnológica, né, para um problema dessa simples, para um problema dessa complexidade.</td><td>…porque não existe salvação tecnológica / para um problema dessa complexidade.</td></tr>
+  <tr><td class="n">2:25</td><td>Mas essa indenização aí nós não quer, nós não quer ela, nós não quer ela.</td><td>Mas essa indenização aí nós não quer, / nós não quer ela.</td></tr>
+  <tr><td class="n">3:26</td><td>…como Dona Lúcia falou, eucalipto nem estrada, mas a questão da barragem, a barragem do rio.</td><td>Não mais eucalipto nem estrada, / como a Dona Lúcia falou, / mas a barragem do rio.</td></tr>
+  <tr><td class="n">11:53</td><td>Ela pega daqui, ela deve dar o quê? Dá quase uns 2 km circulando a comunidade só de água.</td><td>Ela pega daqui e dá quase 2 km / circulando a comunidade, só de água.</td></tr>
+  <tr><td class="n">15:19</td><td>…não existe obra que resolva, né, um problema desse simples, um problema dessa complexidade.</td><td>…porque não existe obra que resolva / um problema dessa complexidade.</td></tr>
  </table>
  <h3>Correções de nomes e termos</h3>
  <table>
   <tr><th>Tempo</th><th>Correção</th></tr>
-  <tr><td class="n">6:56</td><td>COPAM (Conselho Estadual de Política Ambiental de MG)</td></tr>
-  <tr><td class="n">10:36</td><td>Taquaral (comunidade Taquaral Seco, em Itinga)</td></tr>
-  <tr><td class="n">11:34</td><td>Poço Dantas (comunidade Piauí Poço Dantas)</td></tr>
-  <tr><td class="n">11:45</td><td>“pilha de rejeito”, termo usado em todo o filme</td></tr>
-  <tr><td class="n">15:36</td><td>Aldeia Cinta Vermelha-Jundiba</td></tr>
+  <tr><td class="n">6:56</td><td>CEMA (Conselho Estadual de Meio Ambiente)</td></tr>
+  <tr><td class="n">10:36</td><td>Capão Seco (comunidade vizinha a Poço Fundo)</td></tr>
+  <tr><td class="n">11:34</td><td>Poço Fundo (a transcrição dava “Poço Funo”)</td></tr>
+  <tr><td class="n">11:45</td><td>“cota de inundação”, termo usado em todo o filme</td></tr>
+  <tr><td class="n">15:36</td><td>Aldeia Taboca</td></tr>
  </table>
  <p class="small">Trechos inaudíveis ou de sentido incerto foram ouvidos e confirmados. Uma frase em 2:59 foi retirada de todas as versões porque não é compreensível nem na escuta atenta. A lista completa de ajustes está no Anexo.</p>
 </section>
@@ -433,18 +426,18 @@ p7 = f"""
  <p>As traduções partem da versão final em português e seguem o mesmo tempo, para que as três faixas fiquem sincronizadas. A prioridade é o sentido e o registro de cada fala, não a tradução literal.</p>
  <table>
   <tr><th>Português</th><th>Inglês</th><th>Espanhol</th><th>Escolha</th></tr>
-  <tr><td>pilha de rejeito · barragem</td><td>tailings pile · dam</td><td>pila de relaves · represa</td><td>termos técnicos da mineração em cada língua</td></tr>
-  <tr><td>mineração a seco</td><td>dry mining</td><td>minería en seco</td><td>idem</td></tr>
-  <tr><td>quilombola</td><td>quilombola</td><td>quilombola</td><td>mantido: identidade sem equivalente direto</td></tr>
-  <tr><td>Vale do Lítio</td><td>Lithium Valley</td><td>Valle del Litio</td><td>traduzido: é o nome comercial em inglês</td></tr>
-  <tr><td>“aprendam a falar Vale do Jequitinhonha”</td><td>“learn to say Vale do Jequitinhonha”</td><td>“aprendan a decir Vale do Jequitinhonha”</td><td>mantido em português: a frase defende o nome original</td></tr>
+  <tr><td>reservatório · barragem</td><td>reservoir · dam</td><td>embalse · represa</td><td>termos técnicos em cada língua</td></tr>
+  <tr><td>cota de inundação</td><td>flood level</td><td>cota de inundación</td><td>idem</td></tr>
+  <tr><td>vazanteiro</td><td>vazanteiro</td><td>vazanteiro</td><td>mantido: modo de vida sem equivalente direto</td></tr>
+  <tr><td>Vale da Energia</td><td>Energy Valley</td><td>Valle de la Energía</td><td>traduzido: é o nome comercial em inglês</td></tr>
+  <tr><td>“aprendam a falar Vale do Rio Claro”</td><td>“learn to say Vale do Rio Claro”</td><td>“aprendan a decir Vale do Rio Claro”</td><td>mantido em português: a frase defende o nome original</td></tr>
   <tr><td>feijãozinho, milhinho</td><td>our little beans, our little corn</td><td>frijolitos, maicito</td><td>diminutivo afetivo e vocabulário latino-americano</td></tr>
   <tr><td>zona de sacrifício</td><td>sacrifice zone</td><td>zona de sacrificio</td><td>termo consolidado na justiça ambiental</td></tr>
-  <tr><td>3.300 caminhões · 56,5 ppm</td><td>3,300 trucks · 56.5 ppm</td><td>3300 camiones · 56,5 ppm</td><td>formato numérico de cada idioma</td></tr>
+  <tr><td>3.300 famílias · 56,5 metros</td><td>3,300 families · 56.5 meters</td><td>3300 familias · 56,5 metros</td><td>formato numérico de cada idioma</td></tr>
  </table>
  <div class="g2" style="margin-top:8px">
-  {img("en_949.jpg", "15:49 — inglês: “Lithium Valley” traduzido, por ser o nome comercial.")}
-  {img("es_953.jpg", "15:53 — espanhol: “Vale do Jequitinhonha” mantido em português, como pede a frase.")}
+  {img("en_949.jpg", "15:49 — inglês: “Energy Valley” traduzido, por ser o nome comercial.")}
+  {img("es_953.jpg", "15:53 — espanhol: “Vale do Rio Claro” mantido em português, como pede a frase.")}
  </div>
 </section>"""
 
@@ -456,7 +449,7 @@ p8 = f"""
  <table><tr><th style="width:40px">Tempo</th><th style="width:48%">Legenda (pt-BR)</th><th>Ajuste</th></tr>{linhas_aj}</table>
 </section>"""
 
-doc = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Legendas · Ekobé · As terras do vale</title>
+doc = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Legendas · Margens · O rio que sobe</title>
 <style>{css}</style></head><body>
 {p1}{p2}{p3}{p4}{p5}{p6}{p7}{p8}</body></html>"""
 open(os.path.join(REL, "relatorio.html"), "w", encoding="utf-8").write(doc)

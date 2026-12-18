@@ -24,7 +24,7 @@ Comece cada seção numa página nova se ela não couber inteira, para não deix
 
 ## Variante: ficção para cinema
 
-`assets/exemplo_relatorio_ficcao.py` é o gerador do "Até Logo" (curta de ficção, DCP). Muda em relação ao de documentário:
+`assets/exemplo_relatorio_ficcao.py` é o gerador de um curta de ficção para DCP (exemplo fictício: "Última Rodada"). Muda em relação ao de documentário:
 
 - **Página 1:** a tabela de entrega é por pasta (`arquivo_23976/`, `dcp_24fps/`, `youtube/`). Se ainda há pendência, entra a caixa de pedido de revisão. **Se o usuário já revisou tudo, não há pedido nem anexo:** uma caixa verde "Revisão concluída" diz só isso, mais qualquer mudança feita depois da revisão. Item já revisado não aparece no documento.
 - **O filme e quem fala:** sinopse curta (o que a legenda precisa saber da história), raias por personagem lidas da versão para surdos (`[Nome]` marca a troca, travessão é diálogo, colchete sozinho é som), e tabela de personagens com "como reconhecer em cena" (figurino, trocas) e a primeira fala.
@@ -33,14 +33,14 @@ Comece cada seção numa página nova se ela não couber inteira, para não deix
 - **Texto:** fala do personagem preservada (gíria, palavrão, concordância popular), exemplos de condensação e as diferenças entre roteiro e filme.
 - **Traduções:** glossário de registro e gíria; prints do título legendado sobre a cartela.
 - **Não atribua a revisão a ninguém** ("revisado pelo diretor") sem saber quem revisou. Escreva "revisadas".
-- **Confira os quadros dos sons:** ao gerar o print de uma indicação de som, veja se a imagem mostra o que ela descreve. No "Até Logo", o print revelou que `[o fogo crepita na bag]` entrava 6 s antes de o fogo aparecer.
+- **Confira os quadros dos sons:** ao gerar o print de uma indicação de som, veja se a imagem mostra o que ela descreve. Num curta, o print revelou que um som de fogo entrava 6 s antes de o fogo aparecer na imagem.
 
 ## Como gerar
 
 - Escreva o HTML com CSS de impressão (`@page { size: A4; margin: 14mm }`, `.page { page-break-after: always }`) e imprima com Edge ou Chrome headless:
   `msedge --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="saida.pdf" "file:///.../relatorio.html"`
 - Não use rodapé com `position: fixed`: no Chrome ele aparece no topo das páginas, sobre o título.
-- Use gráficos SVG estáticos (funções `raias`, `hist`, `hist_dur` e `onda` do exemplo). Siga a skill **dataviz** para cores e marcas: paleta categórica em ordem fixa, eixos discretos, legenda e rótulos diretos.
+- Use gráficos SVG estáticos (funções `raias`, `hist`, `hist_dur` e `onda` do exemplo). Para cores e marcas: paleta categórica em ordem fixa, eixos discretos, legenda e rótulos diretos.
 - Os prints vêm de `scripts/prints.py` (1280 px).
 - **Confira o resultado:** `scripts/pdf_paginas.py` e leia as imagens. Procure título sobreposto, imagem órfã, tabela cortada, número que não bate com os arquivos e menção ao processo.
 - Todos os números do documento (contagens, %, durações, tempos mm:ss) devem vir dos arquivos finais. Recalcule depois de qualquer correção.

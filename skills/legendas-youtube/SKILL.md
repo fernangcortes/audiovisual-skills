@@ -7,7 +7,7 @@ description: Produz legendas profissionais a partir do arquivo de vídeo, para Y
 
 Leva um vídeo até legendas prontas para o destino (YouTube Studio, arquivo de festival, DCP), mais uma lista de revisão e, se pedirem, um documento que explica as escolhas. O padrão de qualidade é o de legenda de cinema ou streaming, não o de legenda automática. Isso significa: a legenda não entra antes da fala, não some no meio da frase, não pisca na troca de plano, quebra a linha onde a frase respira e não cobre o intérprete de Libras nem o GC.
 
-Os scripts ficam em `scripts/` (Python 3 só com biblioteca padrão; ffmpeg no PATH, em `FFMPEG_DIR` ou em `C:\yt-dlp`). Em `assets/` há um exemplo de `config.json`, de roteiro e do gerador do PDF de um projeto real. As regras técnicas, os formatos do YouTube e os de cinema estão em `references/regras.md`, e a estrutura do PDF em `references/relatorio.md`.
+Esta skill não depende de um agente específico: as instruções servem para qualquer assistente que leia arquivos, rode comandos no terminal e veja imagens. Os scripts ficam em `scripts/` (Python 3 só com biblioteca padrão; ffmpeg no PATH ou na pasta indicada em `FFMPEG_DIR`). Em `assets/` há exemplos fictícios de `config.json`, de roteiro e de dois geradores do PDF. As regras técnicas, os formatos do YouTube e os de cinema estão em `references/regras.md`, e a estrutura do PDF em `references/relatorio.md`.
 
 O fluxo é o mesmo para todo filme. Onde muda, o passo traz **Ficção** ou **Cinema**:
 - **Documentário:** quem fala é gente real, identificada por GC. A transcrição é a fonte do texto, e a fala é limpa com cuidado.
@@ -16,7 +16,7 @@ O fluxo é o mesmo para todo filme. Onde muda, o passo traz **Ficção** ou **Ci
 
 ## 0. Antes de começar: pergunte
 
-Faça as perguntas de uma vez, com AskUserQuestion, e sugira um padrão para cada uma. Não comece a transcrever antes das respostas sobre destino, tipo e idiomas.
+Faça as perguntas de uma vez, numa única mensagem (ou com a ferramenta de perguntas do seu agente, se houver), e sugira um padrão para cada uma. Não comece a transcrever antes das respostas sobre destino, tipo e idiomas.
 
 - **Destino e gênero:** YouTube, cinema/festival/DCP ou os dois; documentário ou ficção.
 - **Material de apoio:** documentário, peça o assunto, quem fala, créditos, descrição ou glossário (se o vídeo já está no YouTube, peça o link e leia título e descrição). **Ficção**, peça roteiro e decupagem; se não houver, avise que vai deduzir a história e os personagens pelo filme e que as dúvidas viram lista de revisão.
@@ -29,9 +29,9 @@ Faça as perguntas de uma vez, com AskUserQuestion, e sugira um padrão para cad
 
 Para YouTube, explique também o que dá para controlar no visual (seção "YouTube" em `references/regras.md`): SRT não tem estilo; SRV3 tem posição e estilo, mas varia conforme o aparelho; e a configuração do espectador sempre prevalece. Legenda gravada na imagem (hardcoded) só se o usuário pedir.
 
-**Chave da AssemblyAI:** peça ao usuário para rodar `setx ASSEMBLYAI_API_KEY "..."` e reiniciar o app. Nunca peça a chave no chat e nunca imprima o valor dela. `comum.py` lê a chave do ambiente ou do registro.
+**Chave da AssemblyAI:** a transcrição usa a API da AssemblyAI. Peça ao usuário para gravar a chave na variável de ambiente `ASSEMBLYAI_API_KEY` (Windows: `setx ASSEMBLYAI_API_KEY "..."`; macOS/Linux: `export ASSEMBLYAI_API_KEY=...` no perfil do shell) e reiniciar o terminal ou o agente. Nunca peça a chave na conversa e nunca imprima o valor dela. `comum.py` lê a chave do ambiente (e, no Windows, também do registro do usuário).
 
-**Roteiro em PDF:** extraia o texto com `pypdfium2` (`pip install pypdfium2`; o Read de PDF pode falhar sem poppler) e salve como `.txt` na pasta de trabalho.
+**Roteiro em PDF:** extraia o texto com `pypdfium2` (`pip install pypdfium2`) e salve como `.txt` na pasta de trabalho.
 
 ## 1. Preparar
 
@@ -45,7 +45,7 @@ Gera, na pasta de trabalho:
 - `energia.bin`, o envelope da voz a cada 10 ms;
 - `frames/folha_NN.jpg`, com um quadro a cada 4 s e o horário escrito em cada um.
 
-Use a pasta de rascunho da sessão como pasta de trabalho, e passe para o projeto no passo 6.
+Use uma pasta de trabalho temporária, fora do projeto, e passe o que importa para o projeto no passo 6.
 
 **Leia todas as folhas de frames.** É assim que você:
 - entende o filme;
@@ -54,9 +54,9 @@ Use a pasta de rascunho da sessão como pasta de trabalho, e passe para o projet
 - encontra os **GCs** e as **cartelas** (título, letreiros);
 - percebe defeitos no vídeo, como um retângulo preto no lugar da Libras. Se achar algum, avise o usuário.
 
-**Ficção:** monte um mapa de personagens pelo figurino e pela aparência ("Fábio = cabelo cacheado, bag azul"), cruzando com as cenas do roteiro. Acompanhe trocas de figurino: se dois personagens trocam de roupa no meio do filme, o mapa por cor de camiseta inverte. Anote o mapa no topo do roteiro da legenda.
+**Ficção:** monte um mapa de personagens pelo figurino e pela aparência ("Caio = cabelo cacheado, bag azul"), cruzando com as cenas do roteiro. Acompanhe trocas de figurino: se dois personagens trocam de roupa no meio do filme, o mapa por cor de camiseta inverte. Anote o mapa no topo do roteiro da legenda.
 
-Para o horário exato de um GC ou de uma ação (alguém batendo no rádio, o fogo aparecendo), gere uma folha de quadros a cada 1 s ou 0,5 s com o mesmo `ffmpeg ... tile=` de `preparar.py`.
+Para o horário exato de um GC ou de uma ação (alguém batendo no rádio, um objeto que aparece em cena), gere uma folha de quadros a cada 1 s ou 0,5 s com o mesmo `ffmpeg ... tile=` de `preparar.py`.
 
 ## 2. Transcrever e conferir
 
@@ -78,9 +78,9 @@ python scripts/trechos.py <pasta> pt 103-115 143-184 418-520
 
 `trechos.txt` acumula todas as rodadas (o `auditar.py` usa todas). **Terceira leitura:** onde as duas leituras ainda brigam, recorte janelas curtas, de 5 a 15 s. Janela curta muitas vezes resolve o que a longa embaralhou.
 
-Compare as leituras. Não escolha a mais "bonita": escolha a que faz sentido no contexto do filme e marque a escolha como dúvida para o usuário. **Ficção:** o roteiro desempata. Se uma leitura dá "Você compra nas roubancadas" e o roteiro tem uma fala sobre preço de casa, escolha o que soa parecido e faz sentido na cena, e marque `ESCUTAR` com as leituras e a fala do roteiro na nota. Uma leitura com som parecido com a fala do roteiro ("escutar aqui" ≈ "vai querer o quê") é um bom indício.
+Compare as leituras. Não escolha a mais "bonita": escolha a que faz sentido no contexto do filme e marque a escolha como dúvida para o usuário. **Ficção:** o roteiro desempata. Se uma leitura dá "Só compra nas roubanças" e o roteiro tem uma fala sobre preço de aluguel, escolha o que soa parecido e faz sentido na cena, e marque `ESCUTAR` com as leituras e a fala do roteiro na nota. Uma leitura com som parecido com a fala do roteiro ("escutar aqui" ≈ "vai pedir o quê") é um bom indício.
 
-**Pesquise os nomes:** comunidades, empresas, órgãos e siglas. A transcrição erra nomes com frequência, como "Poço D'Ânta" no lugar de Poço Dantas ou "COPAN" no lugar de COPAM.
+**Pesquise os nomes:** comunidades, empresas, órgãos e siglas. A transcrição erra nomes com frequência, como "Poço Funo" no lugar de Poço Fundo ou uma sigla com uma letra trocada.
 
 **Horários conflitantes:** se as leituras dão horários diferentes para a mesma frase, use `scripts/energia_perfil.py <pasta> <ini> <fim> 0.25`. A subida brusca de 10 a 15 dB é o início da voz.
 
@@ -139,7 +139,7 @@ python scripts/auditar.py <pasta>            # mostra os suspeitos
 python scripts/auditar.py <pasta> --aplicar  # troca os inícios em todos os roteiro_*.txt
 ```
 
-A transcrição às vezes marca a primeira palavra da frase segundos antes da voz (no "Até Logo", 12 legendas entravam de 0,3 s a 2,7 s antes da fala, e `montar.py` não avisou nenhuma). O script cruza a onda de áudio, a segunda leitura e o espaço entre as palavras, e também aponta **FIM SUSPEITO**: palavra curta que "dura" segundos, deixando a legenda tempo demais na tela. Confira os casos de **CONFERIR À MÃO** com `energia_perfil.py`. Rode `montar.py` de novo depois.
+A transcrição às vezes marca a primeira palavra da frase segundos antes da voz (num curta de 18 min, 12 legendas entravam de 0,3 s a 2,7 s antes da fala, e `montar.py` não avisou nenhuma). O script cruza a onda de áudio, a segunda leitura e o espaço entre as palavras, e também aponta **FIM SUSPEITO**: palavra curta que "dura" segundos, deixando a legenda tempo demais na tela. Confira os casos de **CONFERIR À MÃO** com `energia_perfil.py`. Rode `montar.py` de novo depois.
 
 **Confira visualmente:**
 
@@ -154,7 +154,7 @@ YouTube: escolha momentos com Libras à direita, Libras à esquerda, GC na tela 
 Traduza a partir da versão **final e revisada** do roteiro em português, com os mesmos índices na primeira coluna. Assim as faixas ficam sincronizadas, e `auditar.py --aplicar` corrige todas de uma vez.
 
 - Monte primeiro um glossário: termos técnicos, nomes que ficam no original e nomes que se traduzem.
-- **Mantenha** o termo original quando o próprio sentido da frase depende dele (ex.: "aprendam a falar Vale do Jequitinhonha").
+- **Mantenha** o termo original quando o próprio sentido da frase depende dele (ex.: "aprendam a falar Vale do Rio Claro", quando a frase defende o nome original).
 - Use vocabulário da variante pedida (ex.: "frijolitos" e "maicito" no espanhol latino-americano; "rentar" e "departamento", não "alquilar" e "piso") e o formato numérico de cada língua.
 - **Ficção:** traduza o registro, não as palavras. Gíria vira gíria equivalente ("velho" → "man"; "amigo"/"hermano"), palavrão vira palavrão, e referência local sem equivalente vira o sentido ("X-tudo" → "burger"). Erro de concordância proposital não se reproduz; anote.
 - Limites de velocidade: inglês até 20 car./s, espanhol até 17.
@@ -197,16 +197,16 @@ Quando pedirem, siga `references/relatorio.md`. Em resumo:
 - o texto explica as **escolhas** e não o processo: sem citar ferramentas, IA ou "primeira e segunda leitura";
 - a mensagem de WhatsApp tem 3 ou 4 linhas.
 
-`assets/exemplo_relatorio.py` é um gerador completo de um projeto real (documentário para YouTube); `assets/exemplo_relatorio_ficcao.py`, de um curta de ficção para cinema. Parta do que tiver o mesmo destino e gênero, adapte os textos e use as funções de gráfico. Se o usuário já revisou tudo, o PDF não traz pedido de revisão nem anexo de ajustes. Para conferir o PDF, use `scripts/pdf_paginas.py`, depois de `pip install pypdfium2`.
+`assets/exemplo_relatorio.py` é um gerador completo para um documentário no YouTube; `assets/exemplo_relatorio_ficcao.py`, para um curta de ficção no cinema. Os dois usam um projeto fictício. Parta do que tiver o mesmo destino e gênero, adapte os textos e use as funções de gráfico. Se o usuário já revisou tudo, o PDF não traz pedido de revisão nem anexo de ajustes. Para conferir o PDF, use `scripts/pdf_paginas.py`, depois de `pip install pypdfium2`.
 
 ## Armadilhas já vistas
 
-- Repetição de palavra no meio da frase, como "nós não precisa dele, nós não precisa dele", desperdiça tempo de leitura. Corte a repetição e anote.
+- Repetição de palavra no meio da frase, como "nós não quer ela, nós não quer ela", desperdiça tempo de leitura. Corte a repetição e anote.
 - Fala de outra pessoa dentro de uma citação (alguém completa a frase): use travessão, não junte tudo numa fala só.
 - Diarização (rótulo de falante) erra em grupo, em rádio e em diálogo rápido entre dois personagens; às vezes junta uma cena inteira num falante só. Confirme quem fala pelos frames, pelo sentido e pelo roteiro.
-- A primeira transcrição pode trazer uma frase inteira inventada em ruído ("Hello, my dude" num trecho de moto). Ela costuma ter confiança baixa e não fazer sentido; compare com a segunda leitura.
+- A primeira transcrição pode trazer uma frase inteira inventada em ruído (uma frase em inglês num trecho de barulho de moto). Ela costuma ter confiança baixa e não fazer sentido; compare com a segunda leitura.
 - **Palavra fantasma:** um "né?" no fim de uma fala virou "E eu?", que virou uma legenda "E essa?" de outro personagem. Isso adiantou todas as falas seguintes em uma. Fala curta que só uma leitura ouviu, sem pausa antes e sem resposta, provavelmente é fim da fala anterior.
 - **Horário da primeira palavra adiantado** e **fim de palavra esticado:** `auditar.py` pega os dois. Não pule.
-- **Fala rápida dividida:** "Ah, não, velho! De novo não, mano!" foi dito de uma vez, mas uma leitura pegou só o começo, dois segundos antes. Não divida uma frase sem pausa confirmada na energia.
-- **Ficção:** o roteiro não é a fala. Nomes mudam no set (no roteiro "Fernando", no filme "Marcelo") e falas inteiras são improvisadas. Use o roteiro para desempatar, nunca para preencher.
-- No Windows, use `PYTHONIOENCODING=utf-8` para imprimir acentos. Heredoc no Bash com aspas simples no texto pode quebrar; para escrever roteiros, use a ferramenta de escrita de arquivo.
+- **Fala rápida dividida:** "Ah, para, cara! Outra vez, não!" foi dito de uma vez, mas uma leitura pegou só o começo, dois segundos antes. Não divida uma frase sem pausa confirmada na energia.
+- **Ficção:** o roteiro não é a fala. Nomes mudam no set (no roteiro "Paulo", no filme "Renato") e falas inteiras são improvisadas. Use o roteiro para desempatar, nunca para preencher.
+- No Windows, use `PYTHONIOENCODING=utf-8` para imprimir acentos. Escrever roteiros por heredoc no shell quebra quando o texto tem aspas; grave o arquivo diretamente (editor ou escrita de arquivo do agente).

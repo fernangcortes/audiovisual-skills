@@ -1,4 +1,4 @@
-"""Gera rel/relatorio.html do "Até Logo" (impresso em PDF pelo Edge).
+"""Gera rel/relatorio.html de um curta de ficção (exemplo fictício: "Última Rodada") (impresso em PDF pelo Edge).
 Adaptado de assets/exemplo_relatorio.py da skill legendas-youtube, para ficção e cinema.
 """
 import array, html, json, os, re, statistics
@@ -27,8 +27,8 @@ def ler_srt(p):
 
 
 # quem fala em cada legenda, pela versão para surdos: [Nome] marca a troca; travessão = diálogo; [som] = sons
-RAIAS = ["Fábio", "Lipe", "Tarcísio", "Interfone", "Diálogo (duas vozes)", "Sons e música"]
-lse = ler_srt(os.path.join(DIR, "..", "arquivo_23976", "ATE_LOGO_pt-BR_LSE.srt"))
+RAIAS = ["Caio", "Beto", "Arlindo", "Interfone", "Diálogo (duas vozes)", "Sons e música"]
+lse = ler_srt(os.path.join(DIR, "..", "arquivo_23976", "ULTIMA_RODADA_pt-BR_LSE.srt"))
 fal_itens, atual = [], 0
 for a, z, ls in lse:
     txt = " ".join(ls)
@@ -40,7 +40,7 @@ for a, z, ls in lse:
     else:
         if m:
             nome = m.group(1)
-            atual = {"Fábio": 0, "Lipe": 1, "Tarcísio": 2, "Interfone": 3}.get(nome, atual)
+            atual = {"Caio": 0, "Beto": 1, "Arlindo": 2, "Interfone": 3}.get(nome, atual)
         k = atual
     fal_itens.append((a, z, k))
 fal_cont = [sum(1 for *_, i in fal_itens if i == k) for k in range(len(RAIAS))]
@@ -214,9 +214,9 @@ tab_arq = "".join(f"<tr><td class='mono'>{a}</td><td>{b}</td><td>{c}</td></tr>" 
 p1 = f"""
 <section class="page">
  <div class="capa">
-  <div class="kicker">Curta-metragem de ficção · CSD Filmes · Programa Goyazes</div>
-  <h1>Legendas de “Até Logo”</h1>
-  <p>Escrito e dirigido por Cássio Domingos · {dur_txt} · versões para cinema (DCP), festivais e exibição online · documento de apresentação · versão de 29/10/2026</p>
+  <div class="kicker">Curta-metragem de ficção · exemplo fictício</div>
+  <h1>Legendas de “Última Rodada”</h1>
+  <p>Roteiro e direção: Nome da Direção · {dur_txt} · versões para cinema (DCP), festivais e exibição online · documento de apresentação · versão de 29/10/2026</p>
  </div>
  <div class="tiles">
   <div class="tile"><b>{st['pt']['n']}</b><span>legendas de fala em português, com o mesmo tempo em todas as versões</span></div>
@@ -244,7 +244,7 @@ p1 = f"""
  </div>
  <div class="ok">
   <h3>Revisão concluída</h3>
-  <p>Todas as legendas foram revisadas. Depois da revisão, uma única mudança: na versão LSE, a indicação <span class="tag">[o fogo crepita na bag]</span> passou a entrar em 9:53, quando o fogo aparece na imagem (antes entrava em 9:47).</p>
+  <p>Todas as legendas foram revisadas. Depois da revisão, uma única mudança: na versão LSE, a indicação <span class="tag">[sirene ao longe]</span> passou a entrar em 9:53, quando o som começa (antes entrava em 9:47).</p>
  </div>
  <p class="small" style="margin-top:8px">As páginas seguintes detalham cada escolha, com imagens e gráficos.</p>
 </section>"""
@@ -253,7 +253,7 @@ leg_fal = "".join(f'<span><i style="background:{SERIES[i]}"></i>{n} ({fal_cont[i
 p2 = f"""
 <section class="page">
  <h2>1. O filme e quem fala nele</h2>
- <p>Fábio e Lipe são entregadores de moto em Goiânia. A cada rodada eles voltam ao Sandubão, o pit dog de seu Tarcísio, comparam quanto fizeram no aplicativo e quem perde entrega uma peça ao outro: o tênis, a camiseta, o relógio. Lipe está de partida para Itumbiara, para abrir um negócio com o irmão. Fábio carrega a família nas costas e começa a ver fogo: no portão de uma entrega, na própria bag. Na última rodada, ele toma do bolso do amigo a chave com o endereço de Itumbiara e vai embora.</p>
+ <p>Caio e Beto são entregadores de moto. A cada rodada eles voltam ao Lanchão, a lanchonete de seu Arlindo, comparam quantas corridas fizeram e quem perde entrega uma peça ao outro: o boné, a jaqueta, o relógio. Beto está de partida para Vila Serena, para abrir um negócio com o irmão. Caio carrega a família nas costas e começa a ouvir uma sirene que ninguém mais ouve. Na última rodada, ele toma do bolso do amigo a chave da casa de Vila Serena e vai embora.</p>
  <p>Para a legenda, isso significa: diálogo rápido e cheio de gíria entre dois amigos, um jogo que se repete (o placar, a aposta, a troca), e silêncios longos em que só a imagem e o som contam a história.</p>
  <h3>Quem fala, e quando</h3>
  <div class="legend">{leg_fal}</div>
@@ -262,9 +262,9 @@ p2 = f"""
  <h3>Personagens</h3>
  <table>
   <tr><th>Personagem</th><th>Como reconhecer em cena</th><th>Primeira fala</th></tr>
-  <tr><td>Fábio</td><td>Cabelo cacheado, barba cheia, bag azul. Começa de camiseta laranja; depois da troca, veste a clara de Lipe.</td><td class="n">2:30</td></tr>
-  <tr><td>Lipe</td><td>Cabelo curto, bag amarela. Começa de camiseta clara; depois da troca, veste a laranja.</td><td class="n">2:27</td></tr>
-  <tr><td>Seu Tarcísio</td><td>Dono do Sandubão, de touca, camiseta azul.</td><td class="n">3:30</td></tr>
+  <tr><td>Caio</td><td>Cabelo cacheado, barba cheia, bag azul. Começa de jaqueta laranja; depois da troca, veste a clara de Beto.</td><td class="n">2:30</td></tr>
+  <tr><td>Beto</td><td>Cabelo curto, bag amarela. Começa de jaqueta clara; depois da troca, veste a laranja.</td><td class="n">2:27</td></tr>
+  <tr><td>Seu Arlindo</td><td>Dono do Lanchão, de avental azul.</td><td class="n">3:30</td></tr>
   <tr><td>Morador (interfone)</td><td>Só a voz, no portão do prédio da entrega.</td><td class="n">5:15</td></tr>
  </table>
 </section>"""
@@ -293,9 +293,9 @@ p3 = f"""
   <div><h3>Quebra de linha por sentido</h3>
    <p>A linha é quebrada onde a frase respira, nunca separando artigo e substantivo, verbo auxiliar e principal, ou nome próprio composto.</p>
    <table><tr><th>Evitado</th><th>Adotado</th></tr>
-   <tr><td>Cara, por Rancho<br>Alegre, mais ou menos</td><td>Cara, por Rancho Alegre,</td></tr>
-   <tr><td>Pensando bem, num calor<br>desse é melhor tirar mesmo.</td><td>Pensando bem, num calor desse<br>é melhor tirar mesmo.</td></tr>
-   <tr><td>Minha mãe tá<br>querendo mudar também,</td><td>Minha mãe tá querendo<br>mudar também,</td></tr></table>
+   <tr><td>Cara, pela Serra<br>Azul, mais ou menos</td><td>Cara, pela Serra Azul,</td></tr>
+   <tr><td>Pensando bem, nesse frio<br>todo é melhor devolver.</td><td>Pensando bem, nesse frio todo<br>é melhor devolver.</td></tr>
+   <tr><td>Minha irmã tá<br>querendo vir também,</td><td>Minha irmã tá querendo<br>vir também,</td></tr></table>
   </div>
  </div>
 </section>"""
@@ -308,15 +308,15 @@ p4 = f"""
   <li>entra no máximo <b>1 quadro antes</b> da voz, o que dá a sensação de “no tempo” sem antecipar a frase;</li>
   <li>fica na tela pelo menos até o fim da frase, com uma pequena folga para concluir a leitura;</li>
   <li>se a fala começa ou termina perto de um corte, a legenda acompanha o corte, em vez de atravessá-lo por poucos quadros; só atravessa quando a fala continua depois dele;</li>
-  <li>uma frase dita de uma vez fica numa legenda só, mesmo quando tem duas partes (“Ah, não, velho! De novo não, mano!”).</li>
+  <li>uma frase dita de uma vez fica numa legenda só, mesmo quando tem duas partes (“Ah, para, cara! Outra vez, não!”).</li>
  </ul>
- <h3>Exemplo: 7:58 a 8:20, Fábio e Lipe falam da mudança</h3>
+ <h3>Exemplo: 7:58 a 8:20, Caio e Beto falam da mudança</h3>
  {onda(478.5, 500.5)}
  <p class="small">Em cinza, a energia da voz; em azul, cada legenda e o tempo em que entra (min:s,centésimos); em laranja tracejado, os cortes de cena. As legendas começam junto com a subida da voz.</p>
  <h3>Diálogo na mesma legenda</h3>
  <p>Quando dois personagens trocam falas curtas, as duas entram na mesma legenda, cada uma numa linha com travessão. Assim o espectador lê a troca inteira sem a legenda piscar.</p>
  <div class="g2">
-  {img("pt_316.5.jpg", "5:16 — a voz no interfone e a resposta de Fábio.")}
+  {img("pt_316.5.jpg", "5:16 — a voz no interfone e a resposta de Caio.")}
   {img("pt_484.6.jpg", "8:04 — legenda em cena clara: letra branca com contorno, embaixo e no centro.")}
  </div>
 </section>"""
@@ -334,9 +334,9 @@ p5 = f"""
  </table>
  <h3>Como montar no DCP-o-matic</h3>
  <ol>
-  <li>Com o filme já adicionado e o DCP configurado para 24 fps, adicione o arquivo de legenda como conteúdo: <span class="mono">ATE_LOGO_en-US_DCP24.srt</span>, por exemplo.</li>
+  <li>Com o filme já adicionado e o DCP configurado para 24 fps, adicione o arquivo de legenda como conteúdo: <span class="mono">ULTIMA_RODADA_en-US_DCP24.srt</span>, por exemplo.</li>
   <li>Na aba de legendas, marque o uso e escolha se a legenda será aberta (gravada na imagem do DCP) ou fechada (o projecionista liga e desliga).</li>
-  <li>No preview, confira a <b>primeira fala</b> (2:27, “Acho que alguém vai perder dessa vez”) e a <b>última</b> (15:26, “E agora, vai querer o quê?”). Se as duas estão no tempo, todas estão.</li>
+  <li>No preview, confira a <b>primeira fala</b> (2:27, “Hoje eu te alcanço”) e a <b>última</b> (15:26, “E agora, vai pedir o quê?”). Se as duas estão no tempo, todas estão.</li>
   <li>Para cada idioma, gere uma versão do DCP ou uma faixa de legenda separada, conforme o festival pedir.</li>
  </ol>
  <h3>Para festivais e plataformas de seleção</h3>
@@ -350,25 +350,25 @@ p6 = f"""
  <h2>5. Versão para surdos e ensurdecidos (LSE)</h2>
  <p>Pensada para quem não ouve o filme. São {n_lse} legendas: as falas, e mais {n_sons} indicações de som e música. Além do texto falado, ela traz:</p>
  <ul>
-  <li><span class="tag">[Fábio]</span> <span class="tag">[Lipe]</span> o nome de quem fala quando muda o personagem ou quando ele não está em quadro;</li>
+  <li><span class="tag">[Caio]</span> <span class="tag">[Beto]</span> o nome de quem fala quando muda o personagem ou quando ele não está em quadro;</li>
   <li><span class="tag">[Interfone]</span> a origem da voz, quando ela não vem de alguém em cena;</li>
-  <li><span class="tag">[o rádio falha]</span> <span class="tag">[o fogo crepita na bag]</span> <span class="tag">[moto acelera]</span> os sons que contam a história;</li>
-  <li><span class="tag">[♪ “E o Mundo Não Se Acabou”, na voz de Carmen Miranda]</span> a música identificada por título e intérprete. A letra não está legendada.</li>
+  <li><span class="tag">[o rádio falha]</span> <span class="tag">[sirene ao longe]</span> <span class="tag">[moto acelera]</span> os sons que contam a história;</li>
+  <li><span class="tag">[♪ “Canção de Exemplo”, na voz de Cantora Exemplo]</span> a música identificada por título e intérprete. A letra não está legendada.</li>
  </ul>
  <div class="g3">
   {img("lse_12.5.jpg", "0:12 — a música de abertura identificada.")}
-  {img("lse_595.5.jpg", "9:55 — o fogo na bag de Fábio.")}
+  {img("lse_595.5.jpg", "9:55 — a sirene que só Caio ouve.")}
   {img("lse_740.5.jpg", "12:20 — o nome do personagem antes da fala.")}
  </div>
  <h2 style="margin-top:14px">6. Texto: a fala do personagem</h2>
  <p>Em ficção, a fala é do personagem. A legenda mantém a gíria (“cê pira”, “saca?”, “mó pressão”), o palavrão e a concordância popular (“os preço tá caro”, “quando nós chegou aqui”). Só sai o que é repetição ou não cabe no tempo de leitura.</p>
  <table>
   <tr><th>Tempo</th><th>Fala</th><th>Legenda</th></tr>
-  <tr><td class="n">2:55</td><td>Pelo amor de Deus, Lipe, você sabe que tem duas semanas que eu comprei, velho.</td><td>Pelo amor de Deus, Lipe! / Tem duas semanas que eu comprei.</td></tr>
+  <tr><td class="n">2:55</td><td>Pelo amor de Deus, Beto, você sabe que faz um mês que eu comprei esse boné, velho.</td><td>Pelo amor de Deus, Beto! / Faz um mês que eu comprei.</td></tr>
   <tr><td class="n">8:11</td><td>E aí, vou ver o que que vai dar.</td><td>E aí, vou ver o que vai dar.</td></tr>
-  <tr><td class="n">11:23</td><td>Prefiro o de camelô. — Então me dá ele aqui, deixa ele aqui comigo.</td><td>- Prefiro o de camelô. / - Então deixa ele aqui comigo.</td></tr>
+  <tr><td class="n">11:23</td><td>Prefiro o da feira. — Então me dá ele aqui, deixa ele aqui comigo.</td><td>- Prefiro o da feira. / - Então deixa ele aqui comigo.</td></tr>
  </table>
- <p class="small">A legenda segue o que é dito no filme, que em vários pontos difere do roteiro: a entrega é para “Marcelo” (no roteiro, Fernando), e o “Quero seu tênis” do roteiro virou “Passa o tênis novo, velho”.</p>
+ <p class="small">A legenda segue o que é dito no filme, que em vários pontos difere do roteiro: a entrega é para “Renato” (no roteiro, Paulo), e o “Quero seu boné” do roteiro virou “Passa o boné novo, velho”.</p>
 </section>"""
 
 p7 = f"""
@@ -377,11 +377,11 @@ p7 = f"""
  <p>As traduções partem da versão final em português e seguem o mesmo tempo. A prioridade é o registro: dois amigos que se provocam, com gíria e palavrão, e não uma tradução literal.</p>
  <table>
   <tr><th>Português</th><th>Inglês</th><th>Espanhol</th><th>Escolha</th></tr>
-  <tr><td>ATÉ LOGO (cartela do título)</td><td>SEE YOU LATER</td><td>HASTA LUEGO</td><td>título legendado sobre a cartela; créditos não são legendados</td></tr>
+  <tr><td>ÚLTIMA RODADA (cartela do título)</td><td>LAST ROUND</td><td>ÚLTIMA RONDA</td><td>título legendado sobre a cartela; créditos não são legendados</td></tr>
   <tr><td>velho · mano · cara</td><td>man · dude</td><td>amigo · hermano</td><td>tratamento entre amigos, sem regionalismo forte</td></tr>
-  <tr><td>cê pira</td><td>it's crazy</td><td>es una locura</td><td>bordão do Fábio, mantido como bordão</td></tr>
+  <tr><td>cê pira</td><td>it's crazy</td><td>es una locura</td><td>bordão do Caio, mantido como bordão</td></tr>
   <tr><td>bem low profilezinho</td><td>keeping it low-key</td><td>bien perfil bajo</td><td>a ironia do diminutivo vira expressão corrente</td></tr>
-  <tr><td>camelô · shopping</td><td>street stall · the mall</td><td>la calle · centro comercial</td><td>a piada é a oposição barato × caro</td></tr>
+  <tr><td>feira · shopping</td><td>street market · the mall</td><td>la feria · centro comercial</td><td>a piada é a oposição barato × caro</td></tr>
   <tr><td>X-tudo</td><td>burgers</td><td>hamburguesas</td><td>sem equivalente; vale o sentido</td></tr>
   <tr><td>fincar o pé lá</td><td>put down roots there</td><td>echar raíces allá</td><td>expressão equivalente</td></tr>
   <tr><td>Fumou um?</td><td>You get high?</td><td>¿Te fumaste uno?</td><td>mesmo subentendido</td></tr>
@@ -397,7 +397,7 @@ p7 = f"""
  </div>
 </section>"""
 
-doc = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Legendas · Até Logo</title>
+doc = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Legendas · Última Rodada</title>
 <style>{css}</style></head><body>
 {p1}{p2}{p3}{p4}{p5}{p6}{p7}</body></html>"""
 open(os.path.join(REL, "relatorio.html"), "w", encoding="utf-8").write(doc)
