@@ -1,5 +1,5 @@
 """Gera rel/relatorio.html de um curta de ficção (exemplo fictício: "Última Rodada") (impresso em PDF pelo Edge).
-Adaptado de assets/exemplo_relatorio.py da skill legendas-youtube, para ficção e cinema.
+Adaptado de assets/exemplo_relatorio.py da skill legendagem, para ficção e cinema.
 """
 import array, html, json, os, re, statistics
 

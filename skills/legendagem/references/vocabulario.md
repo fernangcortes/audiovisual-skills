@@ -34,7 +34,7 @@ Campos:
 
 | Motor | Como | Observação |
 |---|---|---|
-| AssemblyAI (modelo atual) | `keyterms_prompt` (lista de termos) | Não combinar com `prompt`. Escreva cada termo com a grafia e a caixa que devem sair. |
+| AssemblyAI (modelo atual) | `keyterms_prompt` (lista de termos) | Não combinar com `prompt`. Escreva cada termo com a grafia e a caixa que devem sair. **Testado** em 3 trechos reais (dez/2026): todos os nomes que saíam errados sem a lista saíram certos com ela, inclusive artigo colado e sobrenome. Mas um nome parecido com outro saiu na grafia mais comum ("Liane" em vez de "Lianne"): para isso servem `soa_como` e `revisar_nomes.py`. |
 | AssemblyAI | `custom_spelling` (`from` → `to`) | É troca de texto feita pelo serviço depois de transcrever: sem contexto, troca **sempre**. Só para formas que nunca são palavra comum. |
 | AssemblyAI (modelo antigo) | `word_boost` + `boost_param` | `comum.py` tenta nesta ordem e **avisa** qual foi aceito. |
 | Deepgram Nova-3 | `keyterm` | Termos simples, sem peso, com limite de quantidade. |
@@ -42,7 +42,7 @@ Campos:
 | Whisper (local) | `initial_prompt` (ou `hotwords`) | Num teste com 3 trechos, corrigiu 4 de 4 nomes e gastou de 8 % a 53 % mais tempo. O `hotwords` mudou uma palavra vizinha ("a" → "na"). |
 | NVIDIA NeMo / Parakeet | *Word boosting* (GPU-PB) | Funciona em modelos TDT sem retreinar. No sherpa-onnx, os hotwords precisam de `bpe.vocab`, senão são ignorados **em silêncio**. |
 
-O vocabulário "achata" casos legítimos: na discussão de pronúncia, tudo vira a forma do vocabulário. Por isso a revisão depois continua obrigatória.
+O vocabulário "achata" casos legítimos: na discussão de pronúncia, tudo vira a forma do vocabulário. No teste com a AssemblyAI, a atriz que perguntava "é Lena ou Lina?" saiu como "Lina ou Lina?". Por isso a revisão depois continua obrigatória.
 
 ## 3. Depois da transcrição: `revisar_nomes.py`
 
