@@ -1,13 +1,13 @@
 ---
 name: legendas-youtube
-description: Produz legendas profissionais a partir do arquivo de vídeo, para YouTube e para cinema (festival, DCP), de documentário ou de ficção. Inclui transcrição revisada (cruzada com roteiro e decupagem quando é ficção), sincronia conferida na onda de áudio e nos cortes de cena e auditada legenda a legenda, regras de legibilidade (42 caracteres, 2 linhas, até 17 car./s), versão para surdos (CC/LSE) com falantes e sons, traduções adaptadas (ex.: inglês e espanhol), formatos de cinema (SRT retemporizado para 24 fps, XML SMPTE e Interop para DCP-o-matic), SRV3 com posição que desvia de Libras e GCs para YouTube, lista de revisão e PDF ilustrado de apresentação. Use sempre que o usuário pedir legenda, closed caption, CC, LSE, legenda para DCP ou festival, transcrição sincronizada, SRT/VTT/SRV3, tradução de legenda ou "legendar" um vídeo, filme, curta, documentário ou entrevista, mesmo que não diga YouTube, e também para revisar legendas geradas automaticamente que estão adiantadas, truncadas ou mal quebradas.
+description: Produz legendas profissionais a partir do arquivo de vídeo, para YouTube e para cinema (festival, DCP), de documentário ou de ficção. Inclui transcrição revisada (nomes próprios conferidos contra créditos, roteiro e GCs com um vocabulário do filme; cruzada com roteiro e decupagem quando é ficção), sincronia conferida na onda de áudio e nos cortes de cena e auditada legenda a legenda, regras de legibilidade (42 caracteres, 2 linhas, até 17 car./s), versão para surdos (CC/LSE) com falantes e sons, traduções adaptadas (ex.: inglês e espanhol), formatos de cinema (SRT retemporizado para 24 fps, XML SMPTE e Interop para DCP-o-matic), SRV3 com posição que desvia de Libras e GCs para YouTube, lista de revisão e PDF ilustrado de apresentação. Use sempre que o usuário pedir legenda, closed caption, CC, LSE, legenda para DCP ou festival, transcrição sincronizada, SRT/VTT/SRV3, tradução de legenda ou "legendar" um vídeo, filme, curta, documentário ou entrevista, mesmo que não diga YouTube, e também para revisar legendas geradas automaticamente que estão adiantadas, truncadas ou mal quebradas.
 ---
 
 # Legendas para YouTube e cinema
 
 Leva um vídeo até legendas prontas para o destino (YouTube Studio, arquivo de festival, DCP), mais uma lista de revisão e, se pedirem, um documento que explica as escolhas. O padrão de qualidade é o de legenda de cinema ou streaming, não o de legenda automática. Isso significa: a legenda não entra antes da fala, não some no meio da frase, não pisca na troca de plano, quebra a linha onde a frase respira e não cobre o intérprete de Libras nem o GC.
 
-Esta skill não depende de um agente específico: as instruções servem para qualquer assistente que leia arquivos, rode comandos no terminal e veja imagens. Os scripts ficam em `scripts/` (Python 3 só com biblioteca padrão; ffmpeg no PATH ou na pasta indicada em `FFMPEG_DIR`). Em `assets/` há exemplos fictícios de `config.json`, de roteiro e de dois geradores do PDF. As regras técnicas, os formatos do YouTube e os de cinema estão em `references/regras.md`, e a estrutura do PDF em `references/relatorio.md`.
+Esta skill não depende de um agente específico: as instruções servem para qualquer assistente que leia arquivos, rode comandos no terminal e veja imagens. Os scripts ficam em `scripts/` (Python 3 só com biblioteca padrão; ffmpeg no PATH ou na pasta indicada em `FFMPEG_DIR`). Em `assets/` há exemplos fictícios de `config.json`, de `vocabulario.json`, de roteiro e de dois geradores do PDF. As regras técnicas, os formatos do YouTube e os de cinema estão em `references/regras.md`; o vocabulário de nomes e as regras de estilo, em `references/vocabulario.md`; a estrutura do PDF, em `references/relatorio.md`.
 
 O fluxo é o mesmo para todo filme. Onde muda, o passo traz **Ficção** ou **Cinema**:
 - **Documentário:** quem fala é gente real, identificada por GC. A transcrição é a fonte do texto, e a fala é limpa com cuidado.
@@ -20,6 +20,8 @@ Faça as perguntas de uma vez, numa única mensagem (ou com a ferramenta de perg
 
 - **Destino e gênero:** YouTube, cinema/festival/DCP ou os dois; documentário ou ficção.
 - **Material de apoio:** documentário, peça o assunto, quem fala, créditos, descrição ou glossário (se o vídeo já está no YouTube, peça o link e leia título e descrição). **Ficção**, peça roteiro e decupagem; se não houver, avise que vai deduzir a história e os personagens pelo filme e que as dúvidas viram lista de revisão.
+- **Créditos e ficha técnica:** peça sempre. São a fonte mais confiável da grafia dos nomes (acima do roteiro e de listas feitas de memória). Pergunte também se já existe uma lista de nomes que a transcrição costuma errar.
+- **Estilo da casa:** números, aspas, "tá" × "está" e o que fazer com fala interrompida. O padrão está em `references/vocabulario.md`, seção 4.
 - **Janela de Libras e textos na tela** (GC, cartelas): onde ficam. Peça um print. Em cinema normalmente não há.
 - **Tipo:** legenda simples, versão para surdos (CC no YouTube, LSE no cinema, com falantes e sons) ou as duas. Para vídeo com Libras, sugira CC no idioma original. **Cinema** com recurso público costuma exigir LSE: sugira as duas.
 - **Grau de fidelidade:** fala limpa (sem hesitações nem muletas, preservando o jeito de falar) ou literal. O padrão é fala limpa, avisando onde houve ajuste. Em ficção, o padrão é mexer o mínimo (veja o passo 3).
@@ -60,11 +62,18 @@ Para o horário exato de um GC ou de uma ação (alguém batendo no rádio, um o
 
 ## 2. Transcrever e conferir
 
+Antes de transcrever, monte `vocabulario.json` (formato em `assets/exemplo_vocabulario.json`, regras em `references/vocabulario.md`):
+- nomes com a grafia dos créditos;
+- personagens, lugares e gírias do roteiro;
+- siglas e instituições;
+- formas erradas já conhecidas (`soa_como`);
+- palavras que não podem ser trocadas (`nunca_trocar`).
+
 ```bash
-python scripts/transcrever.py <pasta> pt "Termo1,Nome Próprio,Sigla"
+python scripts/transcrever.py <pasta> pt vocabulario.json
 ```
 
-Passe como termos os nomes e siglas do assunto: lugares, pessoas, instituições. **Ficção:** nomes dos personagens, lugares e gírias do roteiro. A saída tem quatro arquivos:
+(Também aceita termos separados por vírgula, como antes.) O script manda o vocabulário à AssemblyAI e **diz qual forma foi aceita**. Se aparecer `sem vocabulário` ou um aviso de recusa, conte ao usuário: os nomes vão sair menos certos. A saída tem quatro arquivos:
 - `falas.txt`: falantes e trechos;
 - `palavras.txt`: cada palavra com índice e horário, usado nos índices do roteiro;
 - `duvidas.txt`: palavras com confiança abaixo de 0,6;
@@ -80,7 +89,19 @@ python scripts/trechos.py <pasta> pt 103-115 143-184 418-520
 
 Compare as leituras. Não escolha a mais "bonita": escolha a que faz sentido no contexto do filme e marque a escolha como dúvida para o usuário. **Ficção:** o roteiro desempata. Se uma leitura dá "Só compra nas roubanças" e o roteiro tem uma fala sobre preço de aluguel, escolha o que soa parecido e faz sentido na cena, e marque `ESCUTAR` com as leituras e a fala do roteiro na nota. Uma leitura com som parecido com a fala do roteiro ("escutar aqui" ≈ "vai pedir o quê") é um bom indício.
 
-**Pesquise os nomes:** comunidades, empresas, órgãos e siglas. A transcrição erra nomes com frequência, como "Poço Funo" no lugar de Poço Fundo ou uma sigla com uma letra trocada.
+**Revise os nomes contra o vocabulário:**
+
+```bash
+python scripts/revisar_nomes.py <pasta> vocabulario.json
+```
+
+O script lista em `nomes.txt` os nomes suspeitos em três níveis:
+- **CERTEZA:** troca com nota no roteiro, depois de ler o contexto;
+- **PROVÁVEL e DUVIDOSO:** **re-escuta dirigida** com `trechos.py <pasta> pt --vocab vocabulario.json <ini-fim>`, em janelas de 4 a 8 s, e `ESCUTAR` se continuar em dúvida.
+
+Ele não troca palavra comum ("mais" não vira Matias) e não mexe na transcrição. Quando o usuário corrigir um nome na revisão, acrescente a forma errada em `soa_como` para os próximos vídeos.
+
+**Pesquise os nomes que não estão no vocabulário:** comunidades, empresas, órgãos e siglas. A transcrição erra nomes com frequência, como "Poço Funo" no lugar de Poço Fundo ou uma sigla com uma letra trocada.
 
 **Horários conflitantes:** se as leituras dão horários diferentes para a mesma frase, use `scripts/energia_perfil.py <pasta> <ini> <fim> 0.25`. A subida brusca de 10 a 15 dB é o início da voz.
 
@@ -109,6 +130,8 @@ Como escrever:
 - **Música com letra:** não transcreva letra protegida por direito autoral. Na LSE, identifique a música (`[♪ "Título", na voz de Fulana]`) e peça ao usuário a letra que veio com a licença, se quiserem legendá-la.
 - **Cartelas e título:** nas traduções, legende o título do filme sobre a cartela e qualquer letreiro que a história precise. Peça o título internacional oficial. Créditos não se legendam.
 - **Números:** até dez por extenso; acima, em algarismos ("193.", "três horas e meia").
+- **Fala interrompida:** o motor grava como travessão colado ("uma coisa de—"). Na legenda, use reticências ("uma coisa de...").
+- **Nome corrigido** pelo vocabulário ganha nota (`nome: Alina -> Lina`), para o usuário ver o que mudou.
 
 ## 4. Montar, auditar e corrigir até não sobrar aviso
 
@@ -209,4 +232,7 @@ Quando pedirem, siga `references/relatorio.md`. Em resumo:
 - **Horário da primeira palavra adiantado** e **fim de palavra esticado:** `auditar.py` pega os dois. Não pule.
 - **Fala rápida dividida:** "Ah, para, cara! Outra vez, não!" foi dito de uma vez, mas uma leitura pegou só o começo, dois segundos antes. Não divida uma frase sem pausa confirmada na energia.
 - **Ficção:** o roteiro não é a fala. Nomes mudam no set (no roteiro "Paulo", no filme "Renato") e falas inteiras são improvisadas. Use o roteiro para desempatar, nunca para preencher.
+- **Artigo colado no nome:** "a Lina" vira "Alina". `revisar_nomes.py` pega esse caso como certeza.
+- **Vocabulário achata o que foi dito de propósito:** se alguém discute a pronúncia do próprio nome ("é Lina ou Lena?"), o motor com vocabulário e a revisão escrevem tudo igual. Ponha o índice em `manter`.
+- **Lista antiga de "errado → certo" pode estar errada:** confira contra os créditos antes de usar. Uma regra feita de memória já trocou um sobrenome certo pelo errado em todos os textos.
 - No Windows, use `PYTHONIOENCODING=utf-8` para imprimir acentos. Escrever roteiros por heredoc no shell quebra quando o texto tem aspas; grave o arquivo diretamente (editor ou escrita de arquivo do agente).

@@ -1,0 +1,13 @@
+{
+  "_comentario": "Exemplo fictício. Vocabulário do filme para transcrever.py, trechos.py --vocab e revisar_nomes.py. Grafia vem dos créditos (autoridade 1), depois do roteiro, depois do que o usuário informar. 'soa_como' = formas erradas já vistas (só as que NUNCA são palavra comum neste filme). 'nunca_trocar' = nomes de outras pessoas ou palavras que parecem nome do vocabulário. 'manter' = índices de palavras.txt que o usuário mandou deixar como foram ditos.",
+  "nomes": [
+    {"grafia": "Dona Lúcia", "papel": "entrevistada", "fonte": "créditos"},
+    {"grafia": "Seu Arlindo", "papel": "entrevistado", "fonte": "créditos", "soa_como": ["Seu Orlindo"]},
+    {"grafia": "Caio", "papel": "personagem", "fonte": "roteiro", "soa_como": ["Kaio"]},
+    {"grafia": "Lajeado", "papel": "lugar", "fonte": "descrição do vídeo", "soa_como": ["Lageado"]},
+    {"grafia": "Vila Serena", "papel": "lugar", "fonte": "roteiro"}
+  ],
+  "termos": ["Rio Claro", "Rio das Pedras", "Serra Azul"],
+  "nunca_trocar": ["Claro", "Serena"],
+  "manter": []
+}
